@@ -1,15 +1,21 @@
 <div class="layout">
+  <!--------------------------------------------------------->
   <header class="layout__header">
-    <main-header />
+    <main-header [collapsed]="collapsed()" (toggleClicked)="toggleSidebar()" />
   </header>
 
+  <!--------------------------------------------------------->
   <div class="layout__body">
-    <aside class="layout__sidebar">
-      <main-sidebar />
-    </aside>
+    <mat-sidenav-container>
+      <!-- left bloc -->
+      <mat-sidenav mode="side" opened [style.width]="sidenavWidth()" class="layout__sidebar">
+        <main-sidebar [sidenavCollapsed]="collapsed()" />
+      </mat-sidenav>
 
-    <main class="layout__content">
-      <router-outlet />
-    </main>
+      <!-- right bloc -->
+      <mat-sidenav-content class="layout__content" [style.marginLeft]="sidenavWidth()">
+        <router-outlet />
+      </mat-sidenav-content>
+    </mat-sidenav-container>
   </div>
 </div>

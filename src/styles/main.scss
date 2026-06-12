@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 @use './abstracts/tokens';
 
 @use './base/reset';
@@ -9,3 +11,37 @@
 
 @use './layout/main-layout';
 @use './layout/auth-layout';
+
+@include mat.core();
+
+$theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+    ),
+  )
+);
+
+@include mat.all-component-themes($theme);
+
+// To add if you need to use mat-elevation-z* classes that adds box-shadow
+// Like: <mat-toolbar class="mat-elevation-z3">
+@include mat.elevation-classes();
+
+// Customize overrides to the entire app by :root
+// Could also use a specific class or ID to scope the styles
+:root {
+  @include mat.slide-toggle-overrides(
+    (
+      disabled-label-text-color: orange,
+      disabled-selected-handle-color: red,
+    )
+  );
+  @include mat.list-overrides(
+    (
+      active-indicator-shape: 0,
+      // active-indicator-color: var(--color-secondary),
+    )
+  );
+}

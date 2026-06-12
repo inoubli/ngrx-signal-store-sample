@@ -1,4 +1,40 @@
-<div class="u-flex-col u-p-md">
-  <a>Todos</a>
-  <a>Settings</a>
+<div class="sidenav">
+  <!------------------------------------------------------------->
+
+  <div class="sidenav__header">
+    <img
+      src="/me.jpg"
+      alt="Logo"
+      [style.width]="profileImageSize()"
+      [style.height]="profileImageSize()"
+    />
+    <div class="sidenav__header-text" [class.hide-header-text]="sidenavCollapsed()">
+      <h2>Your TODOs</h2>
+      <p>Aymen INOUBLI</p>
+    </div>
+  </div>
+  <!------------------------------------------------------------->
+  <mat-nav-list>
+    @for (item of menuItems(); track item.route; let index = $index) {
+      <a
+        (click)="onNavItemClick(item)"
+        mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="selected-menu-item"
+        #rla="routerLinkActive"
+        [activated]="rla.isActive"
+      >
+        <mat-icon
+          matListItemIcon
+          [fontSet]="rla.isActive ? 'material-icons' : 'material-icons-outlined'"
+        >
+          {{ item.icon }}
+        </mat-icon>
+        @if (!sidenavCollapsed()) {
+          <span matListItemTitle>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </mat-nav-list>
+  <!------------------------------------------------------------->
 </div>

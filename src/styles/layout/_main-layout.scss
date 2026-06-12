@@ -5,29 +5,50 @@
 
   &__header {
     height: var(--header-height);
-    flex-shrink: 0;
-
     background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    // flex-shrink: 0; Removed to let the <mat-toolbar> control its height and take advantage of its built-in responsiveness.
+
+    mat-toolbar {
+      // fix mat-toolbar when shadow is not visible
+      position: relative;
+      z-index: 2;
+    }
+
+    // Fall back for smaller screens based on typical mobile mat-toolbar heights
+    // Needed because we overridden the default mat-toolbar => height: var(--header-height);
+    @media (max-width: 599px) {
+      height: var(--header-height-mobile);
+    }
   }
 
   &__body {
-    flex: 1;
-    display: flex;
+    flex: 1; // Automatically gets remaining space after .layout__header
     overflow: hidden;
+
+    mat-sidenav-container {
+      height: 100%; // Take 100% of .layout__body (which is the remaining space after .layout__header)
+    }
+
+    mat-sidenav {
+      border-radius: 0;
+    }
   }
 
-  &__sidebar {
-    width: var(--sidebar-width);
-    flex-shrink: 0;
+  &__sidebar.mat-drawer {
+    // width: var(--sidebar-width); // Replaced with dynamic template binding: [style.width]="sidenavWidth()"
+    background-color: var(--color-surface);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  }
 
-    background: var(--color-surface);
-    border-right: 1px solid var(--color-border);
+  &__sidebar.mat-drawer .mat-drawer-inner-container {
+    overflow-x: hidden;
   }
 
   &__content {
-    flex: 1;
-    overflow-y: auto;
     padding: var(--space-lg);
   }
 }
+
+// .layout__sidebar.mat-drawer {
+//   background-color: var(--color-surface);
+//   border-right: 2px solid;

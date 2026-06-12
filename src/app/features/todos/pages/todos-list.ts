@@ -1,4 +1,4 @@
-import { afterNextRender, Component, effect, inject, OnInit, viewChild } from '@angular/core';
+import { Component, effect, inject, OnInit, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -29,15 +29,13 @@ export class TodosList implements OnInit {
   /** filter Signal from <mat-button-toggle-group>
    * Added required since we know it should be present
    */
-  filter = viewChild.required(MatButtonToggleGroup); // No need for template tag like:  #filterRef
+  filter = viewChild(MatButtonToggleGroup); // No need for template tag like:  #filterRef
 
   constructor() {
-    // Wait for the first DOM rendering cycle, otherwise the ViewChild reference will not be available
-    afterNextRender(() => {
-      effect(() => {
-        const filterButton = this.filter();
-        filterButton.value = this.todosStore.filter();
-      });
+    effect(() => {
+      const filterButton = this.filter();
+      if (!filterButton) return;
+      filterButton.value = this.todosStore.filter();
     });
   }
 
